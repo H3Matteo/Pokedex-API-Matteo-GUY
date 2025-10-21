@@ -69,7 +69,11 @@ async function startServer() {
     { name: "Bulbizarre", type: "plante" },
   ]);
 
-  app.listen(PORT, () => console.log(`Serveur sur http://localhost:${PORT}`));
+  if (process.env.NODE_ENV !== "test") {
+    app.listen(PORT, () => console.log(`Serveur sur http://localhost:${PORT}`));
+ }
 }
-
+if(process.env.NODE_ENV !== "test"){
 startServer();
+}
+export default app;
