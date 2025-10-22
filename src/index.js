@@ -1,14 +1,17 @@
 import express from "express";
+import { metricsMiddleware, promClient } from "./metrics.js";
 import fetch from "node-fetch";
 import dotenv from "dotenv";
-import { sequelize } from "./db.js";
+import { sequelize } from "../db.js";
 import { Pokemon } from "./models/Pokemon.js";
 
 dotenv.config();
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+
+app.get("/metrics", metricsMiddleware);
 
 async function getWeather(city) {
   const apiKey = process.env.OPENWEATHER_API_KEY;

@@ -2,26 +2,21 @@
   "name": "api-pokedex",
   "version": "1.0.0",
   "type": "module",
-  "description": "",
-  "main": "index.js",
+  "main": "src/index.js",
   "scripts": {
-    "start": "node index.js",
+    "start": "node src/index.js",
     "test": "mocha"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "dotenv": "^17.2.3",
-    "express": "^5.1.0",
+    "express": "^4.19.0",
+    "sequelize": "^6.35.0",
+    "sqlite3": "^5.1.6",
     "node-fetch": "^3.3.2",
-    "sequelize": "^6.37.7",
-    "sqlite3": "^5.1.7"
+    "dotenv": "^16.4.5",
+    "prom-client": "^15.0.0"
   },
   "devDependencies": {
-    "chai": "^6.2.0",
-    "chai-http": "^5.1.2",
-    "mocha": "^11.7.4",
-    "supertest": "^7.1.4"
+    "mocha": "^10.6.0",
+    "supertest": "^7.1.1"
   }
 }
